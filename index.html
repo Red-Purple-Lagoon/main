@@ -1,67 +1,91 @@
-<!DOCTYPE html>
-
+<!doctype html>
+<html lang="ru">
 <head>
-    <link href="assets/css/style.css" rel="stylesheet">
-    <link rel="shortcut icon" href="assets/cover.ico" type="image/x-icon">
-    <link rel="icon" href="assets/cover.ico" type="image/x-icon">
-    <title>Red-Purple-Lagoon Main Page</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red-Purple Lagoon</title>
+<meta name="description" content="Red-Purple Lagoon: фанатские переводы модов на русский язык">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/cover.ico">
+<link rel="preload" href="assets/fonts/vcr.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
-    <style>
-        body {
-            background-color: black;
-        }
-    </style>
-    <input type="checkbox" id="active">
-    <label for="active" class="menu-btn"><span></span></label>
-    <label for="active" class="close"></label>
-    <div class="wrapper">
-        <ul>
-            <p class="white-text" style="font-size: 40px; font-family: VHS;">About us</p>
-            <br>
-            <br>
-            <p class="white-text" style="font-family: justify VHS; font-size: 20px;"><span style="color: #f00;">Red</span>-<span style="color: rgb(132, 0, 255);">Purple</span> lagoon it's a translators studio</p>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <!-- <li><a href="./team.html" class="discord-btn" style="font-family: VHS;">Check out our team!</a></li> -->
-            <li><a href="https://discord.gg/FNAcNzGC9m" style="font-family: justify VHS;" class="discord-btn">Join our Discord!</a></li>
-            <li><a href="https://vk.com/red_purple_lagoon" style="font-family: justify VHS;" class="discord-btn">We are also in VK!</a></li>
-        </ul>
-    </div>
-    <br>
-    <br>
-    <br>
-    <div class="content">
-        <div class="linear-wipe" style="font-family: VHS; font-size: 40px; color: rgb(211, 211, 211);">Red-Purple-Lagoon</div>
-    </div>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <center>
-        <p class="linear-wipe" style="font-family: justify VHS; font-size: 40px; color: rgb(211, 211, 211);">Our projects:</p>
-    </center>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <center>
-        <div class="content">
-            <a href="https://vk.com/red_purple_lagoon?w=wall-207591227_5" class="photo">
-                <h1 style="color: rgb(199, 21, 133);">Just Natsuki</h1>
-                <img class="radius" src="https://static.wixstatic.com/media/f45789_d832a135232343908e0278417573aa5af000.jpg/v1/fill/w_1089,h_950,al_c,q_85,usm_0.33_1.00_0.00/justnatsuki_mp4.webp" />
-                <div class="glow-wrap">
-                    <i class="glow"></i>
-                </div>
-            </a>
-        </div>
-    </center>
-</body>
+<header>
+  <a class="osd" href="#top">PLAY ►</a>
+  <nav>
+    <a href="#tapes" data-t="nav_tapes">Переводы</a>
+    <a href="#about" data-t="nav_about">О группе</a>
+  </nav>
+  <div class="tools">
+    <button id="fx" aria-pressed="true">VHS</button>
+    <button id="lang">EN</button>
+  </div>
+</header>
 
+<main id="top">
+  <section class="hero">
+    <div class="scene" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="water" id="water"></div>
+    </div>
+    <h1><span class="red">Red</span><i>-</i><span class="pur">Purple</span><i>-</i><span class="lag">Lagoon</span></h1>
+    <p class="tag" data-t="tag">Фанатские переводы на русский</p>
+    <div class="osd corner" aria-hidden="true"><span>SP</span><span id="count">0:00:00</span></div>
+  </section>
+
+  <section class="block" id="tapes">
+    <h2 data-t="tapes">Наши переводы</h2>
+    <p class="sub" data-t="pick">Выбери кассету</p>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <section class="block about" id="about">
+    <h2 data-t="about">О группе</h2>
+    <p data-t="about_text">Red-Purple Lagoon - русскоязычная фан-группа. Мы переводим разные проекты на русский язык.</p>
+    <div class="links">
+      <a class="btn" href="https://discord.gg/DDeKNAry2z" target="_blank" rel="noopener">Discord</a>
+      <a class="btn" href="https://vk.com/red_purple_lagoon" target="_blank" rel="noopener" data-t="vk">ВКонтакте</a>
+    </div>
+  </section>
+</main>
+
+<footer data-t="foot">Фанатский проект. Doki Doki Literature Club и моды принадлежат их авторам.</footer>
+
+<dialog id="tv" aria-labelledby="tv-title">
+  <div class="set">
+    <div class="screen">
+      <img id="tv-img" alt="">
+      <div class="nosig" id="nosig"><canvas id="dead" width="160" height="120" aria-hidden="true"></canvas><div class="fx"><div class="fy"><span data-t="nosig">Нет сигнала</span></div></div></div>
+      <canvas id="snow" width="160" height="120" aria-hidden="true"></canvas>
+      <div class="osd tl" id="tv-mode" aria-hidden="true">PLAY ►</div>
+      <div class="osd bl" id="tv-year" aria-hidden="true"></div>
+    </div>
+    <div class="info">
+      <h3 id="tv-title" tabindex="-1"></h3>
+      <p class="full" id="tv-full"></p>
+      <p class="status" id="tv-status"></p>
+      <div class="eps" id="tv-eps"></div>
+      <div id="tv-text"></div>
+      <p class="by" id="tv-by"></p>
+      <div class="files" id="tv-files"></div>
+      <p class="later" id="tv-later" data-t="later">Ссылки на скачивание появятся позже</p>
+      <div class="links">
+        <a class="btn ghost" id="tv-orig" target="_blank" rel="noopener" data-t="orig">Оригинал</a>
+      </div>
+    </div>
+    <div class="deck">
+      <button id="prev" data-t="prev">◄◄ Назад</button>
+      <button id="next" data-t="next">Дальше ►►</button>
+      <button id="eject" data-t="eject">▲ Закрыть</button>
+    </div>
+  </div>
+</dialog>
+
+<canvas id="noise" width="240" height="135" aria-hidden="true"></canvas>
+<div class="lines" aria-hidden="true"></div>
+<div class="track" aria-hidden="true"></div>
+<script src="assets/mods.js"></script>
+<script src="assets/site.js"></script>
+</body>
 </html>
